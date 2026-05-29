@@ -1,0 +1,80 @@
+2026-05-29 12:25:26 [INFO] __main__: Selected LLM provider: groq | thinking: False
+2026-05-29 12:25:26 [INFO] __main__: Configuration validated successfully
+2026-05-29 12:25:26 [INFO] __main__: Starting LLM chat loop (provider=groq, thinking=False)
+2026-05-29 12:25:32 [INFO] __main__: Received user prompt: What is snowflake ?
+2026-05-29 12:25:32 [INFO] src.chatbot.router.llm_router: User input validated for stream: length=19
+2026-05-29 12:25:32 [INFO] src.chatbot.router.llm_router: stream_llm_direct: provider=groq thinking=False
+2026-05-29 12:25:32 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/2 200 OK"
+2026-05-29 12:25:33 [INFO] __main__: Stream complete: provider=groq latency_ms=947.95
+2026-05-29 12:25:58 [INFO] __main__: Received user prompt: d:\prensu_gpt\src\chatbot\config
+2026-05-29 12:25:58 [INFO] src.chatbot.router.llm_router: User input validated for stream: length=32
+2026-05-29 12:25:58 [INFO] src.chatbot.router.llm_router: stream_llm_direct: provider=groq thinking=False
+2026-05-29 12:25:58 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/2 200 OK"
+2026-05-29 12:25:58 [INFO] __main__: Stream complete: provider=groq latency_ms=788.09
+2026-05-29 12:26:18 [INFO] __main__: Received user prompt: where is nepal
+2026-05-29 12:26:18 [INFO] src.chatbot.router.llm_router: User input validated for stream: length=14
+2026-05-29 12:26:18 [INFO] src.chatbot.router.llm_router: stream_llm_direct: provider=groq thinking=False
+2026-05-29 12:26:19 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/2 200 OK"
+2026-05-29 12:26:19 [INFO] __main__: Stream complete: provider=groq latency_ms=836.3
+2026-05-29 12:26:26 [INFO] __main__: EOFError on input — exiting chat loop
+2026-05-29 12:26:33 [INFO] __main__: Selected LLM provider: gemini | thinking: False
+2026-05-29 12:26:33 [INFO] __main__: Configuration validated successfully
+2026-05-29 12:26:33 [INFO] __main__: Starting LLM chat loop (provider=gemini, thinking=False)
+2026-05-29 12:26:39 [INFO] __main__: Received user prompt: What is array in matrix
+2026-05-29 12:26:39 [INFO] src.chatbot.router.llm_router: User input validated for stream: length=23
+2026-05-29 12:26:39 [INFO] src.chatbot.router.llm_router: stream_llm_direct: provider=gemini thinking=False
+2026-05-29 12:27:15 [INFO] __main__: Selected LLM provider: ollama | thinking: False
+2026-05-29 12:27:15 [INFO] __main__: Configuration validated successfully
+2026-05-29 12:27:15 [INFO] __main__: Starting LLM chat loop (provider=ollama, thinking=False)
+2026-05-29 12:27:31 [INFO] __main__: Received user prompt: Tell me about redmi
+2026-05-29 12:27:31 [INFO] src.chatbot.router.llm_router: User input validated for stream: length=19
+2026-05-29 12:27:31 [INFO] src.chatbot.router.llm_router: stream_llm_direct: provider=ollama thinking=False
+2026-05-29 12:27:35 [INFO] httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-05-29 12:28:02 [INFO] __main__: Stream complete: provider=ollama latency_ms=31381.25
+2026-05-29 12:28:28 [INFO] __main__: EOFError on input — exiting chat loop
+2026-05-29 12:30:42 [INFO] __main__: Selected LLM provider: ollama | thinking: True
+2026-05-29 12:30:42 [INFO] __main__: Configuration validated successfully
+2026-05-29 12:30:42 [INFO] __main__: Starting LLM chat loop (provider=ollama, thinking=True)
+2026-05-29 12:30:57 [INFO] __main__: Received user prompt: How do you describe intelligence ?
+2026-05-29 12:30:57 [INFO] src.chatbot.router.llm_router: User input validated for stream: length=34
+2026-05-29 12:30:57 [INFO] src.chatbot.router.llm_router: stream_llm_direct: provider=ollama thinking=True
+2026-05-29 12:30:57 [INFO] httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 404 Not Found"
+2026-05-29 12:30:57 [ERROR] src.chatbot.services.ollama_services: Ollama stream request failed
+Traceback (most recent call last):
+  File "D:\prensu_gpt\src\chatbot\services\ollama_services.py", line 86, in stream_llm_ollama
+    async for chunk in await client.chat(
+    ...<7 lines>...
+            yield token
+  File "D:\prensu_gpt\.venv\Lib\site-packages\ollama\_client.py", line 782, in inner
+    raise ResponseError(e.response.text, e.response.status_code) from None
+ollama._types.ResponseError: model 'deepseek-r1:7b' not found (status code: 404)
+2026-05-29 12:30:57 [ERROR] __main__: Error during API call
+Traceback (most recent call last):
+  File "D:\prensu_gpt\src\chatbot\services\ollama_services.py", line 86, in stream_llm_ollama
+    async for chunk in await client.chat(
+    ...<7 lines>...
+            yield token
+  File "D:\prensu_gpt\.venv\Lib\site-packages\ollama\_client.py", line 782, in inner
+    raise ResponseError(e.response.text, e.response.status_code) from None
+ollama._types.ResponseError: model 'deepseek-r1:7b' not found (status code: 404)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\prensu_gpt\src\main.py", line 99, in chat_loop
+    async for token in stream_llm_direct(user_input, provider, thinking=thinking):
+        print(token, end="", flush=True)
+  File "D:\prensu_gpt\src\chatbot\router\llm_router.py", line 102, in stream_llm_direct
+    async for token in stream_llm_ollama(prompt, thinking=thinking):
+        yield token
+  File "D:\prensu_gpt\src\chatbot\services\ollama_services.py", line 106, in stream_llm_ollama
+    raise Exception(f"Ollama error: {e}")
+Exception: Ollama error: model 'deepseek-r1:7b' not found (status code: 404)
+2026-05-29 12:31:29 [INFO] __main__: EOFError on input — exiting chat loop
+2026-05-29 12:34:54 [INFO] __main__: Selected LLM provider: ollama | thinking: True
+2026-05-29 12:34:54 [INFO] __main__: Configuration validated successfully
+2026-05-29 12:34:54 [INFO] __main__: Starting LLM chat loop (provider=ollama, thinking=True)
+2026-05-29 12:35:14 [INFO] __main__: Received user prompt: explain intelligence ?
+2026-05-29 12:35:14 [INFO] src.chatbot.router.llm_router: User input validated for stream: length=22
+2026-05-29 12:35:14 [INFO] src.chatbot.router.llm_router: stream_llm_direct: provider=ollama thinking=True
+2026-05-29 12:35:20 [INFO] httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
